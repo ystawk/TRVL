@@ -1,0 +1,52 @@
+CREATE OR REPLACE VIEW MARTECH_LOAD.VW__STG_SFMC_SMS_SENT AS
+/****************************************************************************************
+* VIEW: MARTECH_LOAD.VW__STG_SFMC_SMS_SENT
+* PURPOSE: TARGET LOAD VIEW FOR SFMC_SMS_SENT
+* FLD ID : 48
+* CHANGE LOG:
+* DATE          DEVELOPER         JIRA            DESCRIPTION
+* ----          ---------         ----            -----------
+* 2023-06-19    Y.TAWK            TRVES-241       INITIAL VERSION
+* 2023-07-27    Y.TAWK            TRVES-581       Adding phone_key to PK
+*****************************************************************************************/
+SELECT SUBSCRIBERID
+     , EVENTTYPE
+     , EVENTDATE
+     , SHORTCODE
+     , MOBILEMESSAGETRACKINGID
+     , P.PHONE_KEY
+     , MID
+     , EVENTID
+     , PUBLISHERCORRELATIONID
+     , ENVIRONMENT
+     , SUBSCRIBERKEY
+     , MDMID
+     , CONTACTSTATUS
+     , SUBSCRIPTIONS
+     , SUBSCRIPTIONMETHOD
+     , EVENTDESCRIPTION
+     , MESSAGETYPE
+     , DELIVERYSTATUS
+     , SHAREDKEYWORD
+     , MESSAGENAME
+     , MESSAGEID
+     , RESPONSETOMOBILEMESSAGETRACKINGID
+     , JOURNEYNAME
+     , JOURNEYVERSION
+     , JOURNEYACTIVITYNAME
+     , CHANNELTYPE
+     , SMSJOBID
+     , SMSTRIGGEREDSENDID
+     , SMSBATCHID
+     , POLICYNUMBER
+     , BILLINGACCOUNT
+     , CLAIMNUMBER
+     , MESSAGECTAURL
+     , APPDATA
+     , MESSAGETEXT
+     , SS.FILE_ID
+     , SS.RECORD_ID
+  FROM MARTECH_LOAD.VW_STG_SFMC_SMS_SENT SS
+  LEFT JOIN MARTECH_T.PHONE P
+    ON TRIM (SS.MOBILENUMBER) = P.ORIG_PHONE_NUM
+;

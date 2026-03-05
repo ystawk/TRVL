@@ -1,0 +1,51 @@
+CREATE OR REPLACE VIEW MARTECH_V.VW__SHR_PLW_SPERS_QUOTE_PERSON AS
+/****************************************************************************************
+* VIEW: MARTECH_V.VW__SHR_PLW_SPERS_QUOTE_PERSON
+* PURPOSE: VIEW SHARE FOR PLW_SPERS_QUOTE_PERSON.
+* FLD ID : 
+* CHANGE LOG:
+* DATE          DEVELOPER         JIRA            DESCRIPTION
+* ----          ---------         ----            -----------
+* 2023-07-12    Y. TAWK           TRVES-536       INITIAL VERSION
+* 2023-08-14    N. GAITHER        TRVES-619       REMOVING SPERS_SOC_SEC_NBR
+*****************************************************************************************/
+SELECT QP.QUOTE_SPERS_SYSKEY
+     , QP.INDIV_KEY
+     , QP.MAIL_CR_ADDR_KEY
+     , QP.MAIL_CR_HOUSEHOLD_KEY
+     , QP.MAIL_PHONE_KEY
+     , QP.RES_CR_ADDR_KEY
+     , QP.RES_CR_HOUSEHOLD_KEY
+     , QP.RES_PHONE_KEY
+     , QP.MRPT_CR_ADDR_KEY
+     , QP.MRPT_CR_HOUSEHOLD_KEY
+     , QP.MRPT_PHONE_KEY
+     , QP.RRPT_CR_ADDR_KEY
+     , QP.RRPT_CR_HOUSEHOLD_KEY
+     , QP.RRPT_PHONE_KEY
+     , QP.PLW_CYC_DT
+     , QS.SPERS_ESTB_DT
+     , QS.ESTB_SRC_CD
+     , QS.SPERS_FST_NM
+     , QS.SPERS_LST_NM
+     , QS.SPERS_NM
+     , QS.MISS_SPERS_REF_NBR
+     , QS.TRN_SRC_CD
+     , QS.PLW_PROC_CD
+     , QS.ERR_SQ_NBR
+     , QS.SPERS_SHRT_NM
+     , QS.SPERS_GDR
+     , QS.SPERS_DT_OF_BTH
+     , QS.INDV_OR_BUS_CD
+     , QS.SPERS_MIDL_INIT
+     , QS.SPERS_NM_SFX
+     , QS.SPERS_MIDL_NM
+     , QS.SPERS_NM_PRFX
+     , QP.FILE_ID
+     , QP.RECORD_ID
+     , QP.CREATE_PROCESS_LOG_ID
+     , QP.UPDATE_PROCESS_LOG_ID
+  FROM MARTECH_T.PLW_SPERS_QUOTE_PERSON QP
+  JOIN PI_RPSTRY_PLW_PROD.PLW_T.QUOTE_SPERS QS
+    ON QP.QUOTE_SPERS_SYSKEY = QS.QUOTE_SPERS_SYSKEY
+;

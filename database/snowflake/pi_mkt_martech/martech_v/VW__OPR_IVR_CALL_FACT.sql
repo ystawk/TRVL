@@ -1,0 +1,125 @@
+CREATE OR REPLACE VIEW MARTECH_V.VW__OPR_IVR_CALL_FACT AS
+/****************************************************************************************
+* VIEW: MARTECH_V.VW__OPR_IVR_CALL_FACT
+* PURPOSE: VIEW SHARE FOR OPERATION IVR CALL TRANSACTION
+* FLD ID : 36
+* CHANGE LOG:
+* DATE          DEVELOPER         JIRA            DESCRIPTION
+* ----          ---------         ----            -----------
+* 2023-04-04    Y. TAWK           N/A             INITIAL VERSION
+* 2023-08-18    N. GAITHER        TRVES-637       ADDING PHONE_KEY
+* 2023-01-14    Y. Tawk           TRVES-606       Rename VW__SHR_OPR_IVR_CALL_TRANS to VW__OPR_IVR_CALL_FACT
+* 2023-03-05    Y. Tawk           TRVES-665       ADD INDIV_KEY AND INDIV_KEY_SOURCE_CD
+* 2023-03-05    Y. Tawk           TRVES-677       ADD CMPGN_DIM_KEY
+*****************************************************************************************/
+SELECT T.SESS_KEY
+     , T.CALL_INTT_SQ_NBR
+     , T.CALL_DT
+     , T.DATE_TIME_KEY
+     , T.LST_CALL_TRN_IND
+     , T.CALL_STRT_TMSTMP
+     , T.CALL_END_TMSTMP
+     , T.CALL_STRT_TM
+     , T.CALL_END_TM
+     , T.AUTOM_NBR_ID
+     , ICF.PHONE_KEY
+     , T.TOLL_FREE_NBR
+     , T.TOLL_FREE_NBR_DESC
+     , T.DNIS_CD
+     , T.CALL_CTR_BUS_UNIT_NM
+     , T.CALL_CTR_DIV_NM
+     , T.VQ_NM
+     , T.FNL_CALL_TYP_CD
+     , T.CALL_ROLE_DESC
+     , T.CALL_OTCOME_DESC
+     , T.CALL_OTCOME_GRP_DESC
+     , T.CALL_INTT_OTCOME_DESC
+     , T.CALL_INTT_DESC
+     , T.CALL_INTT_GRP_DESC
+     , T.LST_CALL_INTT_DESC
+     , T.LST_CALL_INTT_GRP_DESC
+     , T.IVR_AUTH_CALL_IND
+     , T.IVR_FSTPTH_CALL_IND
+     , T.CALL_INTT_IND
+     , T.IVR_SELF_SRVC_CNTN_CNT
+     , T.IVR_OFR_CALL_CNT
+     , T.IVR_PREV_DIAL_CALL_CNT
+     , T.IVR_OFR_EXCLDNG_PREV_DIAL_CALL_CNT
+     , T.IVR_AUTH_CALL_CNT
+     , T.IVR_HNG_UP_CNT
+     , T.IVR_FSTPTH_CALL_CNT
+     , T.CALL_INTT_DUR_SEC
+     , T.TOT_CALL_INTT_DUR_SEC
+     , T.TOT_IVR_SESS_DUR_SEC
+     , T.CALL_INTT_CNT
+     , T.PLW_POL_SYSKEY
+     , T.TRM_SQ_NBR
+     , T.TRM_HS_SQ_NBR
+     , T.TRM_SRC_DT
+     , T.CNO
+     , T.PLW_POL_MTCH_SRC_CD
+     , T.PLW_POL_MTCH_IND
+     , T.TRM_LEN_MO
+     , T.POL_ORIG_EFF_DT
+     , T.POL_ORIG_SRC_DT
+     , T.ESTB_CTL_ST_CD
+     , T.TRM_EFF_DT
+     , T.TRM_EXP_DT
+     , T.ANNL_TRM_EFF_DT
+     , T.ANNL_TRM_EXP_DT
+     , T.BUS_LOST_EFF_DT
+     , T.BUS_LOST_RSN_DESC
+     , T.BUS_LOST_RSN_LNG_DESC
+     , T.BUS_LOST_RSN_GRP_CD
+     , T.BUS_LOST_RSN_GRP_DESC
+     , T.BUS_LOST_RSN_GRP_SQ_NBR
+     , T.PLW_PRDCT_CD
+     , T.PLW_PRDCT_SBTYP_CD
+     , T.PRDCT_SBTYP_NM
+     , T.PRDCT_TYP_NM
+     , T.POL_PRD_CD
+     , T.RPT_OFC_NBR
+     , T.POL_SRVC_TYP_CD
+     , T.CHNL_GRP_CD
+     , T.CHNL_GRP_NM
+     , T.CHNL_GRP_SQ_NBR
+     , T.CHNL_CD
+     , T.CHNL_NM
+     , T.CHNL_SQ_NBR
+     , T.CALL_CHNL_NM
+     , T.CALL_CHNL_SQ_NBR
+     , T.TRM_PRM_AMT
+     , T.ANNL_TRM_PRM_AMT
+     , T.ACCT_RND_TYP_LNG_DESC
+     , T.TYP_OF_PAY_CD
+     , T.TYP_OF_PAY_DESC
+     , T.DERIV_CALL_ST_CD
+     , T.DERIV_CALL_ST_NM
+     , T.ISCR_ALPH_ST_GRP_DESC
+     , T.ELEC_ESGN_IND
+     , T.OPR_CYC_DT
+     , T.CONMAN_MTCH_IND
+     , T.PRTCP_TYP_GRP_DESC
+     , T.IVR_CALL_ROLE_DESC
+     , T.AUTOM_NBR_ID_MTCH_TYP_CD
+     , T.AUTOM_NBR_ID_MTCH_IND
+     , T.AUTOM_NBR_ID_MTCH_CNT
+     , T.AUTH_TYP_DESC
+     , T.ASO_MSG_IND
+     , T.ASO_MSG_CNT
+     , T.ZIP_AUTH_IND
+     , T.BILL_ACCT_CNT
+     , T.PMNT_ACCT_TYP_NM
+     , T.PMNT_ATMPT_IND
+     , T.PMNT_ATMPT_CNT
+     , T.PMNT_SUC_IND
+     , T.PMNT_SUC_CNT
+     , ICF.INDIV_KEY
+     , ICF.INDIV_KEY_SOURCE_CD
+     , ICF.CMPGN_DIM_KEY
+  FROM PI_RPM_RPMOPR_PROD.RPMOPR_PUB_V.IVR_CALL_FACT T
+  JOIN MARTECH_T.OPR_IVR_CALL_FACT ICF
+    ON T.SESS_KEY = ICF.SESS_KEY
+   AND T.CALL_INTT_SQ_NBR = ICF.CALL_INTT_SQ_NBR
+   AND T.CALL_STRT_TMSTMP = ICF.CALL_STRT_TMSTMP
+;

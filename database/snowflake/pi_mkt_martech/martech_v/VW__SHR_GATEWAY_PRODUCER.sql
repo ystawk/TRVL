@@ -1,0 +1,28 @@
+CREATE OR REPLACE VIEW MARTECH_V.VW__SHR_GATEWAY_PRODUCER AS
+/****************************************************************************************
+* VIEW: MARTECH_V.VW__SHR_GATEWAY_PRODUCER
+* PURPOSE: VIEW SHARE FOR GATEWAY PRODUCER
+* FLD ID : 61
+* CHANGE LOG:
+* DATE          DEVELOPER         JIRA            DESCRIPTION
+* ----          ---------         ----            -----------
+* 2023-04-04    Y. TAWK           N/A             INITIAL VERSION
+*****************************************************************************************/
+SELECT T.GATEWAY_TRN_KEY
+     , T.GATEWAY_QUOTE_VRSN_SEQ_NBR
+     , T.GATEWAY_PRD_SEQ_NBR
+     , T.GATEWAY_LOB_CD
+     , T.GATEWAY_AGENCYID
+     , T.GATEWAY_CONTRACTNUMBER
+     , T.GATEWAY_FIELDOFFICECD
+     , T.GATEWAY_FSCAGENTCODE
+     , T.GATEWAY_LICENSETYPECD
+     , T.GATEWAY_PLACINGOFFICE
+     , T.GATEWAY_PRODUCERROLECD
+     , T.GATEWAY_PRODUCERSUBCODE
+     , T.GATEWAY_RESPRODUCERLICENSENUMBER
+     , T.GATEWAY_LICENSEPERMITNUMBER
+     , T.GATEWAY_STATEPROVCD
+     , T.HDP_CYC_DT
+  FROM PI_GTWY_GATEWAY_PROD.GATEWAY_SSL_T.GATEWAY_PRD_REQ T
+;

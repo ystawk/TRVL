@@ -1,0 +1,20 @@
+CREATE OR REPLACE VIEW MARTECH_MID_LOAD.MID_TEALIUM_AUD AS
+/****************************************************************************************
+* VIEW: MARTECH_MID_LOAD.MID_TEALIUM_AUD
+* PURPOSE: MID VIEW FOR TEALIUM_AUD
+* CHANGE LOG:
+* DATE          DEVELOPER         JIRA            DESCRIPTION
+* ----          ---------         ----            -----------
+* 2023-12-12    Y. TAWK           TRVES-663       Add Tealium Aud to MID engine
+*****************************************************************************************/
+SELECT DISTINCT CAST('cr_indiv_key' AS VARCHAR) AS SOURCE_CODE_LEFT
+     , CAST(MTCH.CR_INDIV_KEY AS VARCHAR) AS KEY_LEFT
+     , CAST('ISN' AS VARCHAR) AS SOURCE_CODE_RIGHT
+     , CAST(SUBSTRING (STG.INPUT_SEQUENCE_NUMBER, 1, 18) AS VARCHAR) AS KEY_RIGHT
+  FROM MARTECH_LOAD.TBL__STG_TEALIUM_AUD_CDI_INPUT STG
+  LEFT JOIN MARTECH_LOAD.VW__PARTY_CR_INC MTCH
+    ON MTCH.PASSTHROUGH = STG.HASHED_VALUE
+   AND MTCH.CR_CDI_CREATED_RECORD_FLAG = 'N'
+ WHERE MTCH.CR_INDIV_KEY IS NOT NULL
+   AND MTCH.CR_INDIV_KEY NOT IN ('196B9KLZXDTLD4A5EEW7UZT56Y')
+;

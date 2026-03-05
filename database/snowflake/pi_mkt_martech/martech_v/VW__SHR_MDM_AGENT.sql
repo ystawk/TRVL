@@ -1,0 +1,74 @@
+CREATE OR REPLACE VIEW MARTECH_V.VW__SHR_MDM_AGENT AS
+/****************************************************************************************
+* VIEW: MARTECH_V.VW__SHR_MDM_AGENT
+* PURPOSE: VIEW SHARE FOR MDM_AGENT.
+* FLD ID : 
+* CHANGE LOG:
+* DATE          DEVELOPER         JIRA            DESCRIPTION
+* ----          ---------         ----            -----------
+* 2023-07-12    Y. TAWK           TRVES-535       INITIAL VERSION
+* 2023-08-14    N. GAITHER        TRVES-618       REMOVING PHONE NUMBERS AND EMAIL
+*****************************************************************************************/
+SELECT MA.AGCY_INDV_ID
+     , MA.INDIV_KEY
+     , MA.RES_CR_ADDR_KEY
+     , MA.RES_CR_HOUSEHOLD_KEY
+     , MA.BUS_PHONE_KEY
+     , MA.CELL_PHONE_KEY
+     , MA.OTHER_PHONE_KEY
+     , MA.EMAIL_KEY
+     , MA.PERS_LST_UPDT_DT
+     , AIC.AGCY_INDV_ID_EFF_DT
+     , AIC.AS_OF_DT
+     , AIC.AGCY_INDV_ID_EXPIR_DT
+     , AIC.FULL_NM
+     , AIC.FST_NM
+     , AIC.LST_NM
+     , AIC.MIDL_NM
+     , AIC.NM_PRFX
+     , AIC.NM_SUFX
+     , AIC.AGCY_INDV_STS
+     , AIC.DOB
+     , AIC.TAX_ID_NBR
+     , AIC.TAX_ID_TYP
+     , AIC.PERS_ESTB_DT
+     , AIC.RES_ADDR_LN_1_TXT
+     , AIC.RES_ADDR_LN_2_TXT
+     , AIC.RES_ADDR_CTY_NM
+     , AIC.RES_ADDR_ST_CD
+     , AIC.RES_ADDR_ZIP5_CD
+     , AIC.RES_ADDR_ZIP4_CD
+     , AIC.SCRB_RES_ADDR_LN_2_TXT
+     , AIC.SCRB_RES_ADDR_CTY_NM
+     , AIC.SCRB_RES_ADDR_ST_CD
+     , AIC.SCRB_RES_ADDR_ZIP4_CD
+     , AIC.BUS_ADDR_LN_1_TXT
+     , AIC.BUS_ADDR_LN_2_TXT
+     , AIC.BUS_ADDR_CTY_NM
+     , AIC.BUS_ADDR_ST_CD
+     , AIC.BUS_ADDR_ZIP5_CD
+     , AIC.BUS_ADDR_ZIP4_CD
+     , AIC.SCRB_BUS_ADDR_LN_2_TXT
+     , AIC.SCRB_BUS_ADDR_CTY_NM
+     , AIC.SCRB_BUS_ADDR_ST_CD
+     , AIC.SCRB_BUS_ADDR_ZIP5_CD
+     , AIC.SCRB_BUS_ADDR_ZIP4_CD
+     , AIC.NATL_PDCR_NBR
+     , AIC.LIC_CD
+     , AIC.LIC_INDV_IND
+     , AIC.IVLD_EMAIL_IND
+     , AIC.SYS_ACSS_IND
+     , AIC.SRC_SYS_CD
+     , AIC.SCRB_RES_ADDR_LN_1_TXT
+     , AIC.SCRB_RES_ADDR_ZIP5_CD
+     , AIC.SCRB_BUS_ADDR_LN_1_TXT
+     , AIC.TST_IND
+     , MA.FILE_ID
+     , MA.RECORD_ID
+     , MA.CREATE_PROCESS_LOG_ID
+     , MA.UPDATE_PROCESS_LOG_ID
+  FROM MARTECH_T.MDM_AGENT MA
+  JOIN EDA_AGCY_MDM_PROD.AGCY_MDM_T.AGCY_INDV_CNTC_VIEW AIC
+    ON MA.AGCY_INDV_ID = AIC.AGCY_INDV_ID
+   AND AIC.TST_IND <> 'Y'
+;

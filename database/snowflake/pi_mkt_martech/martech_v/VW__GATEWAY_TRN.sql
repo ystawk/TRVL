@@ -1,0 +1,34 @@
+CREATE OR REPLACE VIEW MARTECH_V.VW__GATEWAY_TRN AS
+/****************************************************************************************
+* VIEW: MARTECH_V.VW__GATEWAY_TRN
+* PURPOSE: VIEW SHARE FOR GATEWAY TRANSACTION
+* FLD ID : 60
+* CHANGE LOG:
+* DATE          DEVELOPER         JIRA            DESCRIPTION
+* ----          ---------         ----            -----------
+* 2023-04-04    Y. TAWK           N/A             INITIAL VERSION
+* 2024-01-23    A. WHITE          TRVES-606       RENAME VIEW VW__SHR_GATEWAY_TRANS TO VW__GATEWAY_TRN
+*****************************************************************************************/
+SELECT T.GATEWAY_TRN_KEY
+     , T.GATEWAY_SIGNONROLECD
+     , T.GATEWAY_APPLICATIONSERVER
+     , T.GATEWAY_APPNM
+     , T.GATEWAY_EVENTCRTNTMSTMP
+     , T.GATEWAY_EVENTID
+     , T.GATEWAY_EVENTTYPE
+     , T.GATEWAY_CORRELATIONID
+     , T.GATEWAY_CUSTOMTAG1
+     , T.GATEWAY_CUSTOMTAG2
+     , T.GATEWAY_EVENTSUBTYPE
+     , T.GATEWAY_NAME
+     , T.GATEWAY_ORG
+     , T.GATEWAY_VERSION
+     , T.GATEWAY_CLIENT_DT
+     , T.GATEWAY_CALLFLOWTYPE
+     , T.GATEWAY_CUSTLOGINID
+     , T.GATEWAY_CUSTPERMID
+     , T.GATEWAY_SPNAME
+     , T.HDP_CYC_DT
+  FROM PI_GTWY_GATEWAY_PROD.GATEWAY_SSL_T.GATEWAY_TRN T
+ WHERE T.GATEWAY_EVENTCRTNTMSTMP >= '2015-01-01'
+;

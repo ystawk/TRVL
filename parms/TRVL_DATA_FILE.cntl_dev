@@ -1,0 +1,30 @@
+# --------------------------------------------------------
+#  TRVL_DATA_FILE.cntl
+#
+#  Supports run_get_files.sh
+#
+# --------------------------------------------------------
+# 
+# FILE_TYPE - file grouping
+# UNIQUE# - Unique number for the entry 
+# FILE_LOCATION - Location of the file in the bucket
+# FILE_MASK - mask to get the file (regex)
+# LAST_PROCESS_DATE - YYYYMMDDHHMISS
+# TARGET LOCATION - where to put the file(s)
+# -------------------------------------------------------
+#--- SFMC -----------------------------------------------
+SFMC_EMAIL 1 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_email_bounce_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/email_bounce/
+SFMC_EMAIL 2 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_email_open_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/email_open/
+SFMC_EMAIL 3 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_email_sent_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/email_sent/
+SFMC_EMAIL 4 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_email_click_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/email_click/
+SFMC_EMAIL 5 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_email_unsubscribe_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/email_unsubscribe/
+SFMC_EMAIL 6 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_email_notsent_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/email_notsent/
+SFMC_SMS 7 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_sms_sent_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/sms_sent/
+SFMC_SMS 8 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_sms_bounce_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/sms_bounce/
+SFMC_SMS 9 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_sms_mobileoptin_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/sms_mobileoptin/
+SFMC_SMS 10 trv-consumption-entrpr-dc3-dev-us-east-1-umtotr mces/pi/sfmc-sdo/ .*_sms_mobileoptout_.*_[0-9]*\.csv 20220101000000 /data/mkl/martech/data/sfmc/sms_mobileoptout/
+#--- FINANCE -------------------------------------------
+FINANCE 20 trv-raw-pi-dc3-dev-us-east-1-umtotr dataprdct/mkt/attrib/dev/out/expenditure/ .*Data.Spend.File.-.*\.xlsx 20220101000000 /data/mkl/martech/data/excel_to_csv/
+#--- TEALIUM -------------------------------------------
+TEALIUM_AUD 30 trv-raw-entrpr-dc3-dev-us-east-1-umtotr web/tealium/aud/ .*kdf-.*-tealium-aud.* 20230602181401 /data/mkl/martech/data/tealium/aud/
+TEALIUM_EVT 31 trv-raw-entrpr-dc3-dev-us-east-1-umtotr web/tealium/evt/ .*kdf-.*-tealium-evt.* 20230401000000 /data/mkl/martech/data/tealium/evt/

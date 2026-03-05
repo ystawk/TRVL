@@ -1,0 +1,62 @@
+CREATE OR REPLACE VIEW MARTECH_V.VW__WILEN_MAIL_PRMT_CTL_INFO AS 
+/****************************************************************************************
+* VIEW: MARTECH_LOAD.VW__SHR_WILEN_CTRL
+* PURPOSE: CONSUMPTION VIEW FOR WILEN_CTRL
+* FLD ID : 2
+* CHANGE LOG:
+* DATE          DEVELOPER         JIRA            DESCRIPTION
+* ----          ---------         ----            -----------
+* 2023-07-06    N. GAITHER        TRVES-514       INITIAL VERSION
+* 2023-12-21    Y. TAWK           TRVES-652       ADD CMPGN_DIM_KEY
+*                                 TRVES-606       RENAME VIEW FROM VW__SHR_WILEN_CTRL TO VW__WILEN_MAIL_PRMT_CTL_INFO
+*****************************************************************************************/
+SELECT X.SRC_CUST_ID
+     , X.INTLGNT_MAIL_BARCD_SRL_NBR
+     , X.INDIV_KEY
+     , X.CR_ADDR_KEY
+     , X.CR_HOUSEHOLD_KEY
+     , X.ROW_CREAT_TS
+     , X.FILE_ID
+     , X.RECORD_ID
+     , X.CREATE_PROCESS_LOG_ID
+     , X.UPDATE_PROCESS_LOG_ID
+     , Y.SPERS_FST_NM
+     , Y.SPERS_LST_NM
+     , Y.SPERS_MIDL_NM
+     , Y.SPERS_NM_SFX
+     , Y.SPERS_STR_ADR_LN1
+     , Y.SPERS_STR_ADR_LN2
+     , Y.SPERS_STR_ADR_LN3
+     , Y.SPERS_CTY
+     , Y.SPERS_ST_CD
+     , Y.MAIL_ADR_PST_5_CD
+     , Y.MAIL_ADR_PST_4_CD
+     , Y.USPS_SRVC_CARR_RTE_CD
+     , Y.USPS_DLVR_PT_NBR
+     , Y.BARCD_CHK_DGT
+     , Y.SLCT_LIST_SRC_CD
+     , Y.CMPGN_PRD_CD
+     , Y.DIR_MKT_ACCT_CD
+     , Y.VEND_CMPGN_ID
+     , Y.FLGT_NBR
+     , Y.MAIL_ADVT_CREAT_CD
+     , Y.MEDM_CD
+     , Y.MTCH_TYP_CD
+     , Y.EST_MAIL_DT
+     , Y.DIR_MAIL_INCNT_ACTV_CD
+     , Y.INCNT_DENOM_AMT
+     , Y.POL_ACCT_NBR
+     , Y.MAIL_DLVR_RTE_SEQ_NBR
+     , Y.DLVR_ADDR_TYP_CD
+     , Y.PROSPECT_QUOTE_DT
+     , Y.SRC_FILE_NM
+     , C.CMPGN_DIM_KEY
+  FROM MARTECH_T.WILEN_CTRL X
+  JOIN PI_MKT_ATTRIB_PROD.ATTRIB_T.MAIL_PRMT_CTL_INFO Y
+    ON X.SRC_CUST_ID = Y.SRC_CUST_ID
+   AND X.INTLGNT_MAIL_BARCD_SRL_NBR = Y.INTLGNT_MAIL_BARCD_SRL_NBR
+  LEFT JOIN PI_RPSTRY_FMR_PROD.FMR_T.CMPGN_DIR_MAIL C
+    ON Y.MAIL_ADVT_CREAT_CD = C.MAIL_ADVT_CREAT_CD
+   AND Y.FLGT_NBR = C.FLGT_NBR
+   AND Y.VEND_CMPGN_ID = C.VEND_CMPGN_ID
+;

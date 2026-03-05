@@ -1,0 +1,29 @@
+CREATE OR REPLACE VIEW MARTECH_LOAD.VW__STG_ZETA AS 
+/****************************************************************************************
+* VIEW: MARTECH_LOAD.VW__STG_ZETA
+* PURPOSE: TARGET LOAD VIEW FOR ZETA
+* FLD ID : 52
+* CHANGE LOG:
+* DATE          DEVELOPER         JIRA            DESCRIPTION
+* ----          ---------         ----            -----------
+* 2023-06-22    N. GAITHER        TRVES-244       INITIAL VERSION
+* 2023-08-04    N. GAITHER        TRVES-601       ADDING MISSING COLUMNS TO CONFORMED
+*****************************************************************************************/
+SELECT
+    STG.EVENT_ID
+    ,STG.EVENT_TYPE
+    ,STG.EVENT_TIME
+    ,CR.INDIV_KEY
+    ,STG.FNAME AS FIRST_NAME
+    ,STG.LNAME AS LAST_NAME
+    ,E.EMAIL_KEY
+    ,STG.PROPERTIES
+    ,STG.QUOTEID AS QUOTE_ID
+    ,STG.FILE_ID
+    ,STG.RECORD_ID
+FROM MARTECH_LOAD.VW_STG_ZETA STG
+LEFT JOIN MARTECH_LOAD.VW_PARTY_CR_BATCH CR
+ON STG.HASHED_VALUE = CR.PASSTHROUGH
+LEFT JOIN MARTECH_T.EMAIL E
+ON LOWER(TRIM(STG.EMAIL)) = E.ORIG_EMAIL_TXT
+;

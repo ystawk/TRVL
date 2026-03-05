@@ -1,0 +1,126 @@
+CREATE OR REPLACE VIEW MARTECH_V.VW__SHR_PLW_POLICY_TERM AS
+/****************************************************************************************
+* VIEW: MARTECH_V.VW__SHR_PLW_POLICY_TERM
+* PURPOSE: view Share for POLICY TERM
+* FLD ID : 23
+* Change Log:
+* Date          Developer         Jira            Description
+* ----          ---------         ----            -----------
+* 2023-04-03    Y. Tawk           N/A             Initial version
+*****************************************************************************************/
+SELECT PT.PLW_POL_SYSKEY
+     , PT.TRM_SQ_NBR
+     , PT.CTL_ST_NBR
+     , PT.CTL_ST_CD
+     , PT.TRN_SRC_CD
+     , PT.PLW_PROC_CD
+     , PT.ERR_SQ_NBR
+     , PT.PLW_CYC_DT
+     , PT.PRDCT_LN_CD
+     , PT.BILL_ACCT_NBR
+     , PT.TRM_EFF_DT
+     , PT.TRM_EXP_DT
+     , PT.ANNL_TRM_EFF_DT
+     , PT.ANNL_TRM_EXP_DT
+     , PT.BUS_LOST_EFF_DT
+     , PT.BUS_LOST_RSN_DESC
+     , PT.PLW_PRDCT_CD
+     , PT.PLW_PRDCT_SBTYP_CD
+     , PT.POL_ANNIV_MO
+     , PT.TRM_LEN_MO
+     , PT.NEW_REN_CD
+     , PT.MI_NEW_REN_CD
+     , PT.NBR_TIC_MO
+     , PT.CURR_MKT_TYP
+     , PT.CURR_MKT_SBTYP
+     , PT.FAC_IND
+     , PT.ON_ANNIV_REN_IND
+     , PT.TRM_PRM_AMT
+     , PT.TMOD_EFF_DT
+     , PT.TMOD_ID_TYP
+     , PT.TMOD_ID_SBTYP
+     , PT.TMOD_LD_FCT
+     , PT.TMOD_DISL_FCT
+     , PT.TMOD_TYP
+     , PT.TMOD_MO_IN_PGM
+     , PT.TMOD_PRD_DS_PCT
+     , PT.TMOD_PREV_PRM_AMT
+     , PT.TMOD_PREV_TRM_LEN
+     , PT.TMOD_ORIG_CH_FCT
+     , PT.TMOD_DISL_RT_FCT
+     , PT.CURR_TRM_PRM_AMT
+     , PT.RR_AT_PRR_REN_IND
+     , PT.TMOD_LD_PRM_AMT
+     , PT.CONV_TO_CWF_IND
+     , PT.CWF_REN_CMPL_IND
+     , PT.CWF_PKG_OPT
+     , PT.QUANTM_CONV_IND
+     , PT.POL_CAP_BAS_PRM
+     , PT.POL_CAP_COMPAR_PRM
+     , PT.POL_CAP_FCT
+     , PT.POL_CAP_XCLS_IND
+     , PT.POL_CAP_ELIG_IND
+     , PT.POL_CAP_APPL_IND
+     , PT.QUANTM_YR_FST_ISS
+     , PT.CNSNT_TO_RT_FIL_PRM_AMT
+     , PT.CNSNT_TO_RT_FCT
+     , PT.CNSNT_TO_RT_IND
+     , PT.ELIG_ESGN_IND
+     , PT.ELEC_ESGN_IND
+     , PT.ELIG_ESGN_DS_IND
+     , PT.UNDW_ADJ_CR_YR_CNT
+     , PT.ESGN_APPL_DS_IND
+     , PT.CAP_TRM_PRM_CH_PCT
+     , PT.CAP_POL_CNTY_TAX_CD
+     , PT.CAP_PRR_INS_CLSS_LVL_CD
+     , PT.CAP_INCD_TIER_CLSS_LVL_CD
+     , PT.CAP_UNDW_TIER_CD
+     , PT.PFPKG_TRM_PRM_AMT
+     , PT.CURR_PFPKG_TRM_PRM_AMT
+     , PT.POL_CAP_FCT_OVRIDE_IND
+     , PT.CNSCTV_CAP_DIR_YR_CNT
+     , PT.COMM_ACSS_DT
+     , PT.CNSNT_TO_RT_APPL_CD
+     , PT.CNSNT_TO_RT_FM_SND_IND
+     , PT.CNSNT_TO_RT_FM_RECPT_IND
+     , PT.CNSNT_TO_RT_FM_RECPT_DT
+     , PT.USE_RTBUR_PRM_IND
+     , PT.PRE_REN_TRAV_PRM_AMT
+     , PT.PRE_REN_RTBUR_PRM_AMT
+     , PT.PRE_REN_RT_DT
+     , PT.PRE_REN_RT_VER_NBR
+     , PT.PREV_TRM_PRM_AMT
+     , PT.CLN_POL_CAP_FCT
+     , PT.AIL_PRM_DIFF_AMT
+     , PT.NCRF_31_RECPT_IND
+     , PT.PRMIS_USE_LS_APPL_IND
+     , PT.DR_XCLS_ELIG_IND
+     , PT.DMT_ELIG_IND
+     , PT.POL_TENURE_YR_CNT
+     , PT.PIP_LS_ELIG_IND
+     , PT.XS_FLOD_INS_POL_IND
+     , PT.COMM_NEW_REN_CD
+     , PT.COMM_NEW_REN_CD_OVRIDE_IND
+     , PT.LOU_CV_LMT_TYP_CH_CD
+     , PT.VHR_ELIG_IND
+     , PT.NBP_ISCR_VEND_CD
+     , PT.NBP_RSN_CD
+     , PT.CAT_CD_AUTOM_APPL_IND
+     , PT.IHR_NEW_VAR_APPL_IND
+     , PT.DMT_NIF_TRM_PRM_AMT
+     , PT.DMT_NIF_TRM_PRM_SUR_AMT
+     , PT.NIF_TRM_PRM_SUR_AMT
+     , PT.PDMT_APPL_IND
+     , PT.REN_PROC_DT
+     , PT.PDMT_ASSMNT_STRT_DT
+     , PT.PDMT_ASSMNT_END_DT
+     , PT.PDMT_ASSMNT_PHSE_NM
+     , PT.PDMT_MI_SUFF_CD
+     , PT.PDMT_BHV_SUFF_CD
+     , PT.TOT_MI_CUM_DISTN_DRIV_AMT
+     , PT.TOT_ANNL_DISTN_DRIV_AMT
+     , PT.CMT_APPL_IND
+     , PT.ISCR_ANNL_TRM_CNT
+  FROM PI_RPSTRY_PLW_PROD.PLW_T.TRM PT
+ WHERE PT.TRM_EFF_DT >= '2015-01-01'
+;

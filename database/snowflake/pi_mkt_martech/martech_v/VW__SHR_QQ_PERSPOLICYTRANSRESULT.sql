@@ -1,0 +1,30 @@
+CREATE OR REPLACE VIEW MARTECH_V.VW__SHR_QQ_PERSPOLICYTRANSRESULT AS
+/****************************************************************************************
+* VIEW: MARTECH_V.VW__SHR_QQ_PERSPOLICYTRANSRESULT
+* PURPOSE: view Share for QUICK QUOTE PERSON POLICY TRANSACTION RESULT
+* FLD ID : 15
+* Change Log:
+* Date          Developer         Jira            Description
+* ----          ---------         ----            -----------
+* 2023-04-03    Y. Tawk           N/A             Initial version
+*****************************************************************************************/
+SELECT PPT.MIWRAPPER_SEQ_NUM
+     , PPT.EVENTSUBTYPE_SEQ_NUM
+     , PPT.PERSPOLICYTRANSRESULT_SEQ_NUM
+     , PPT.TERMDURATION_NUMUNITS
+     , PPT.TERMDURATIONUNITMEASUREMENTCD
+     , PPT.FIRSTPAYMENTDUEDT
+     , PPT.INSTALLMENTFEE_AMT
+     , PPT.METHODPAYMENTCD
+     , PPT.PAYMENTPLANCD
+     , PPT.POLICYNUMBER
+     , PPT.PERSPOLICYTRANSRESULT_CARSVAL
+     , PPT.RATINGCLASSIFICATIONCD
+     , PPT.RESIDENCETYPEOTHERPOLICYCD
+     , PPT.TOTALNETPREMIUM_AMT
+     , PPT.CYC_DT
+     , PPT.PKGREF
+  FROM PI_EVNT_QTEVNT_PROD.QTEVNT_T.QCK_QUOTE_PERSPOLICYTRANSRESULT PPT
+  JOIN MARTECH_V.VW__SHR_QQ_MIWRAPPER M
+    ON M.MIWRAPPER_SEQ_NUM = PPT.MIWRAPPER_SEQ_NUM
+;

@@ -1,0 +1,7 @@
+######################################
+# Variables List used in bash scripts
+######################################
+SF_DB_NAME=PI_MKT_MARTECH_DEV
+SF_INPUT_DB_SCHEMA_NAME=MARTECH_LOAD
+WORKING_DIR="/data/mkl/martech"
+S3_LANDING_DIR="s3://trv-raw-pi-dc4-dev-us-east-1-umtotr/mkl/mkt/martech/inbound/landing/"

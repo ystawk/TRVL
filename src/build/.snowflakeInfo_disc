@@ -1,0 +1,26 @@
+user|PI_MARTECH_LOAD_DISC
+### Variables for Secret Manager
+useSecretsManager|True
+secret_name|secretsmanager/pi-da-disc/martech/us-east-1/snwflk/pi-martech-load-disc/v0
+region_name|us-east-1
+profile_name|
+############### End Secret Manager
+auth_url|
+password|
+account|travelers_prod.us-east-1
+database|PI_MKT_MARTECH_DISC
+schema|MARTECH_MID_LOAD
+warehouse|PI_BATCH_DISC_SMALL_WH
+role|snwflk_pi_mkt_martech_disc_load_schmadmn_role
+bucket_name|trv-pi-da-mkl-disc-us-east-1-umtotr
+bucket_inbound|mkl/mkt/martech/inbound/landing
+bucket_archive|mkl/mkt/martech/processed
+bucket_kms|None
+stg_schema|MARTECH_LOAD
+tgt_schema|MARTECH_T
+dmc_path|/data/mkl/martech/scripts
+party_view|VW__PARTY_CR_INC
+cdi_input_prefix|TBL__STG_
+snowflake_stage_triggered_directory|@dlfstage/inbound/landing/triggered
+rekey_sub_category|Indiv
+cr_type|KB

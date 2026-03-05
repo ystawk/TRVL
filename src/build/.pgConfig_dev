@@ -1,0 +1,18 @@
+host|pi-da-martech-dev-instance.cagr16qu4oqq.us-east-1.rds.amazonaws.com
+port|5555
+################# Meta Configuration #########################
+meta_user|pi_martech_meta_devops
+meta_useSecretsManager|True
+meta_secret_name|secretsmanager/pi-da-dev1/martech/us-east-1/postgresql/pi-martech-meta-devops/v0
+meta_region_name|us-east-1
+meta_profile_name|
+meta_password|
+meta_database|pi_martech_meta
+################# QC Configuration #########################
+qc_user|pi_martech_qc_devops
+qc_useSecretsManager|True
+qc_secret_name|secretsmanager/pi-da-dev1/martech/us-east-1/postgresql/pi-martech-qc-devops/v0
+qc_region_name|us-east-1
+qc_profile_name|
+qc_password|
+qc_database|pi_martech_qc
